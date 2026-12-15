@@ -225,13 +225,14 @@
   });
 
   scene('dark', function () {
-    hideStart('.dark-copy > *'); hideStart('.dk-title span'); hideStart('.s-dark .prop, .dk-bow');
+    hideStart('.dark-copy > *'); hideStart('.dk-title span'); hideStart('.s-dark .prop, .dk-bow, .dk-portrait');
   }, function (tl) {
     tl.fromTo('.dk-kicker', { autoAlpha: 0, filter: 'blur(6px)' }, { autoAlpha: 1, filter: 'blur(0px)', duration: 1.8 }, 0.2)
       .set('.dk-title', { autoAlpha: 1 }, 0.4)
       .fromTo('.dk-title span', { autoAlpha: 0, y: 18, filter: 'blur(10px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 2.2, stagger: 0.55 }, 0.5)
       .fromTo('.dk-sub', { autoAlpha: 0 }, { autoAlpha: 0.85, duration: 2 }, 1.9)
       .fromTo('.s-dark .prop', { autoAlpha: 0 }, { autoAlpha: 1, duration: 2.4 }, 0.6)
+      .fromTo('.dk-portrait', { autoAlpha: 0, y: 24, scale: 0.96 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.8, ease: 'settle' }, 1.0)
       .fromTo('.dk-bow', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1.8 }, 1.2);
   });
 

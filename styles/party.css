@@ -253,12 +253,14 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radi
 .lace-bot { bottom: 0; transform: scaleY(-1); }
 .dk-heart { right: -12%; top: 9%; width: 50vw; --d: .3s; z-index: 1; filter: brightness(.85) saturate(1.1); }
 .dk-bow { left: 2%; bottom: 7%; width: 34vw; rotate: -12deg; z-index: 3; filter: brightness(.8); }
-.dark-copy { position: absolute; left: 7%; right: 7%; top: 31%; z-index: 3; }
+.dark-copy { position: absolute; left: 7%; right: 7%; top: 20%; z-index: 3; }
 .dk-kicker { margin: 0; font: 400 9vw/1 "Ballet", cursive; color: #FFB3C7; text-shadow: 0 0 18px rgba(255, 60, 100, .5); }
 .dk-title { margin: 8px 0 0; font: italic 600 12.5vw/.98 "Bodoni", serif; font-variation-settings: "opsz" 96; color: #FFE6EC; text-shadow: 0 0 28px rgba(200, 10, 50, .55); }
 .dk-title span { display: block; }
 .dk-title span + span { color: #FF5A7A; padding-left: 8vw; }
 .dk-sub { margin: 14px 0 0; font: 500 18px/1.3 "Bodoni", serif; color: #FFD5DE; opacity: .85; }
+.dk-portrait { position: absolute; right: 7%; bottom: 13%; width: 64vw; margin: 0; padding: 7px; background: linear-gradient(145deg, #2d0916, #120409); border: 1.5px solid rgba(217, 214, 224, .58); box-shadow: 0 18px 42px rgba(0, 0, 0, .65); rotate: 2deg; z-index: 3; }
+.dk-portrait img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 56% 30%; display: block; }
 .dark-shade { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at var(--mx, 60%) var(--my, 45%), rgba(10, 0, 4, 0) 0, rgba(10, 0, 4, .15) 22vmax, rgba(12, 0, 5, .82) 46vmax); }
 
 /* ================================================================== 9. THE LITTLE GALLERY */
@@ -269,7 +271,13 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radi
 .pols { position: absolute; inset: 0; z-index: 2; }
 .pol { position: absolute; width: 30vw; aspect-ratio: 700 / 850; perspective: 900px; transform-origin: 50% 0; rotate: var(--r, 0deg); }
 .pol-in { position: absolute; inset: 0; transform-style: preserve-3d; }
-.pol-in img { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; filter: drop-shadow(0 8px 10px rgba(90, 20, 40, .28)); }
+.pol-in > img { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; filter: drop-shadow(0 8px 10px rgba(90, 20, 40, .28)); }
+.pol-f--photo { position: absolute; inset: 0; backface-visibility: hidden; background: #FAF3EA; padding: 6.2% 6.2% 0; display: flex; flex-direction: column; border-radius: 2px; box-shadow: 0 8px 14px rgba(90, 20, 40, .28); }
+.pol-shot { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 1px; }
+.pol-shot--1 { object-position: 56% 30%; }
+.pol-shot--2 { object-position: 52% 24%; }
+.pol-shot--3 { object-position: 55% 28%; }
+.pol-cap { flex: 1; display: grid; place-items: center; font-family: "Pen", "Caveat", cursive; font-size: clamp(11px, 3.2vw, 20px); line-height: 1; color: #3D0E1D; }
 .pol-b { transform: rotateY(180deg); }
 .pol .pin { position: absolute; left: 50%; top: -6%; width: 12%; translate: -50% 0; z-index: 2; }
 .pl0 { left: 3%; top: 24%; --r: -5deg; } .pl1 { left: 35%; top: 27%; --r: 3deg; } .pl2 { left: 67%; top: 24%; --r: 6deg; }
@@ -409,16 +417,19 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radi
   .k-hint { bottom: 6%; }
 
   .lace { height: 90px; }
-  .dk-heart { right: 6%; top: 16%; width: 24vw; } .dk-bow { left: 50%; bottom: 8%; width: 13vw; }
-  .dark-copy { left: 8%; top: 28%; width: 56vw; }
-  .dk-kicker { font-size: 52px; }
-  .dk-title { font-size: min(7.4vw, 120px); }
-  .dk-sub { font-size: 22px; }
+  .dk-heart { right: 5%; top: 14%; width: 20vw; } .dk-bow { left: 45%; bottom: 7%; width: 12vw; }
+  .dark-copy { left: 6%; right: auto; top: 24%; width: 52vw; }
+  .dk-kicker { font-size: 46px; }
+  .dk-title { font-size: min(5.8vw, 92px); }
+  .dk-title span + span { padding-left: 4vw; }
+  .dk-sub { font-size: 21px; }
+  .dk-portrait { right: 6%; top: 34%; bottom: auto; width: 30vw; padding: 12px; }
 
   .wall-script { font-size: min(6vw, 96px); }
   .pol { width: 15vw; }
-  .pl0 { left: 8%; top: 26%; } .pl1 { left: 23%; top: 30%; } .pl2 { left: 38%; top: 25%; } .pl3 { left: 53%; top: 29%; } .pl4 { left: 68%; top: 25%; } .pl5 { left: 82%; top: 30%; }
-  .w-tape { left: 6%; bottom: 8%; width: 22vw; } .w-ticket { right: 8%; bottom: 8%; width: 11vw; }
+  .pol-cap { font-size: clamp(14px, 1.5vw, 22px); }
+  .pl0 { left: 8%; top: 22%; } .pl1 { left: 23%; top: 26%; } .pl2 { left: 38%; top: 21%; } .pl3 { left: 53%; top: 25%; } .pl4 { left: 68%; top: 21%; } .pl5 { left: 82%; top: 26%; }
+  .w-tape { left: 5%; bottom: 3%; width: 17vw; pointer-events: none; } .w-ticket { right: 5%; bottom: 3%; width: 9vw; pointer-events: none; }
 
   .letter-wrap { width: min(40vw, 560px); height: calc(min(40vw, 560px) * 1.44); max-height: 92vh; }
   .l-cherry { right: 18%; top: 14%; width: 10vw; }
