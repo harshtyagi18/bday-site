@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're invited · The Srishti Birthday Party · 16.12.2026</title>
+<meta name="description" content="You're invited! The Srishti Birthday Party. One day. One girl. An entire universe.">
+<meta name="theme-color" content="#7A0A24">
+<link rel="icon" href="assets/props/heart_red_a.webp">
+<link rel="preload" href="assets/fonts/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" href="assets/art/invite-1800.avif" imagesrcset="assets/art/invite-1200.avif 1200w, assets/art/invite-1800.avif 1800w, assets/art/invite-2400.avif 2400w, assets/art/invite-2880.avif 2880w" imagesizes="(max-aspect-ratio: 1/1) 100vh, 100vw" fetchpriority="high">
+<link rel="stylesheet" href="styles/party.css">
+</head>
+<body class="is-sealed">
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+
+<main>
+
+<!-- ============================================================ THE INVITATION -->
+<section class="scene s-invite" id="invite" aria-label="The invitation">
+  <picture><source type="image/avif" srcset="assets/art/invite-1200.avif 1200w, assets/art/invite-1800.avif 1800w, assets/art/invite-2400.avif 2400w, assets/art/invite-2880.avif 2880w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw"><img class="bg" src="assets/art/invite-1800.webp" srcset="assets/art/invite-1200.webp 1200w, assets/art/invite-1800.webp 1800w, assets/art/invite-2400.webp 2400w, assets/art/invite-2880.webp 2880w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw" alt="" fetchpriority="high" decoding="async"></picture>
+  <div class="veil v-invite" aria-hidden="true"></div>
+  <canvas class="atmos" id="atmos" aria-hidden="true"></canvas>
+
+  <p class="inv-to hand" aria-hidden="true">for Srishti, with love</p>
+
+  <div class="env" id="env">
+    <img class="env-back" src="assets/paper/env_back.webp" alt="">
+    <div class="card" id="card">
+      <img class="card-paper" src="assets/paper/card.webp" alt="">
+      <div class="card-ink">
+        <img class="card-invited" src="assets/paper/st_invited.webp" alt="You're invited!">
+        <p class="card-the">the</p>
+        <h1 class="card-name"><span>Srishti</span></h1>
+        <p class="card-party">BIRTHDAY PARTY</p>
+        <p class="card-tag">One day. One girl. An entire universe.</p>
+        <dl class="card-details">
+          <div><dt>When</dt><dd>16 December 2026, all day</dd></div>
+          <div><dt>Dress code</dt><dd>pink, cherry red &amp; sparkle</dd></div>
+          <div><dt>RSVP</dt><dd>just keep scrolling</dd></div>
+        </dl>
+      </div>
+      <img class="card-cherry" src="assets/props/cherries_a.webp" alt="">
+    </div>
+    <img class="env-front" src="assets/paper/env_front.webp" alt="">
+    <div class="env-flap" id="flap">
+      <img class="flap-out" src="assets/paper/env_flap.webp" alt="">
+      <img class="flap-in" src="assets/paper/env_flap_in.webp" alt="">
+    </div>
+    <img class="env-stamp" src="assets/paper/stamp.webp" alt="">
+    <p class="env-address hand" aria-hidden="true">To: the birthday girl<br>16 · 12 · 2026</p>
+    <img class="env-sticker" src="assets/paper/st_heart_red.webp" alt="">
+    <img class="env-sparkle" src="assets/props/sparkle_a.webp" alt="">
+    <button class="env-bow" id="open" type="button" aria-label="Untie the bow and open the invitation">
+      <img src="assets/props/bow_red.webp" alt="">
+    </button>
+  </div>
+
+  <p class="inv-hint hand" id="hint" aria-hidden="true">
+    <svg viewBox="0 0 120 60" class="scribble-arrow"><path d="M6 52 C 30 50, 52 40, 70 24 C 78 17, 86 11, 104 8 M 92 4 L 105 8 L 95 17" /></svg>
+    untie the bow
+  </p>
+  <p class="inv-scroll hand" aria-hidden="true">the party is this way ↓</p>
+</section>
+
+<!-- ============================================================ THE COVER STAR -->
+<section class="scene s-cover" id="cover" aria-label="The birthday girl, a fan-made photobook cover">
+  <picture><source type="image/avif" srcset="assets/art/fringe-1200.avif 1200w, assets/art/fringe-1800.avif 1800w, assets/art/fringe-2400.avif 2400w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw"><img class="bg" src="assets/art/fringe-1800.webp" srcset="assets/art/fringe-1200.webp 1200w, assets/art/fringe-1800.webp 1800w, assets/art/fringe-2400.webp 2400w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw" alt="" loading="lazy" decoding="async"></picture>
+  <div class="veil v-cover" aria-hidden="true"></div>
+
+  <header class="mag">
+    <p class="mag-kicker">Special birthday edition · Vol. 16·12·26</p>
+    <h2 class="mag-title"><span class="mt-the">the</span>BIRTHDAY<span class="mt-girl">girl</span></h2>
+  </header>
+
+  <div class="prop c-heart" data-depth="-40"><img src="assets/props/heart_red_a.webp" alt=""></div>
+  <div class="prop c-star" data-depth="-60"><img src="assets/props/star_silver_a.webp" alt=""></div>
+  <div class="prop c-gold" data-depth="-30"><img src="assets/props/star_gold.webp" alt=""></div>
+  <div class="prop c-pinkheart" data-depth="-50"><img src="assets/props/heart_pink.webp" alt=""></div>
+  <div class="prop c-latex1" data-depth="-80"><img src="assets/props/latex_babypink.webp" alt=""></div>
+  <div class="prop c-latex2" data-depth="-70"><img src="assets/props/latex_red.webp" alt=""></div>
+
+  <h2 class="name-balloons" aria-label="Srishti">
+    <button type="button" class="nb nb0" aria-hidden="true" tabindex="-1"><img src="assets/props/name_0.webp" alt=""></button>
+    <button type="button" class="nb nb1" aria-hidden="true" tabindex="-1"><img src="assets/props/name_1.webp" alt=""></button>
+    <button type="button" class="nb nb2" aria-hidden="true" tabindex="-1"><img src="assets/props/name_2.webp" alt=""></button>
+    <button type="button" class="nb nb3" aria-hidden="true" tabindex="-1"><img src="assets/props/name_3.webp" alt=""></button>
+    <button type="button" class="nb nb4" aria-hidden="true" tabindex="-1"><img src="assets/props/name_4.webp" alt=""></button>
+    <button type="button" class="nb nb5" aria-hidden="true" tabindex="-1"><img src="assets/props/name_5.webp" alt=""></button>
+    <button type="button" class="nb nb6" aria-hidden="true" tabindex="-1"><img src="assets/props/name_6.webp" alt=""></button>
+  </h2>
+  <img class="c-hat" src="assets/props/partyhat.webp" alt="">
+
+  <ul class="coverlines">
+    <li><b>Main character energy</b> officially confirmed</li>
+    <li><b>Inside:</b> a K-pop party, a little dark romance &amp; cake</li>
+    <li><b>Purple, pink &amp; cherry red</b> everything</li>
+  </ul>
+  <img class="c-gifts" src="assets/props/gifts.webp" alt="" loading="lazy">
+  <img class="c-barcode" src="assets/paper/st_barcode.webp" alt="" loading="lazy">
+  <img class="c-limited" src="assets/paper/st_limited.webp" alt="" loading="lazy">
+  <img class="c-korean" src="assets/paper/st_korean.webp" alt="생일 축하해!" loading="lazy">
+</section>
+
+<!-- ============================================================ K-POP I: THE PURPLE OCEAN -->
+<section class="scene s-ocean" id="ocean" aria-label="A concert in purple">
+  <picture><source type="image/avif" srcset="assets/art/stage-1200.avif 1200w, assets/art/stage-1800.avif 1800w, assets/art/stage-2400.avif 2400w, assets/art/stage-3200.avif 3200w" sizes="(max-aspect-ratio: 1/1) 115vh, 100vw"><img class="bg bg-top" src="assets/art/stage-1800.webp" srcset="assets/art/stage-1200.webp 1200w, assets/art/stage-1800.webp 1800w, assets/art/stage-2400.webp 2400w, assets/art/stage-3200.webp 3200w" sizes="(max-aspect-ratio: 1/1) 115vh, 100vw" alt="" loading="lazy" decoding="async"></picture>
+  <canvas class="ocean" id="ocean-canvas" aria-hidden="true"></canvas>
+  <div class="veil v-ocean" aria-hidden="true"></div>
+
+  <div class="ocean-head">
+    <p class="kicker">BTS · ARMY · the purple ocean</p>
+    <p class="big-hangul" lang="ko">보라해</p>
+    <p class="script">I purple you</p>
+  </div>
+
+  <button type="button" class="prop o-stick" id="lightstick" aria-label="Wave the lightstick">
+    <img src="assets/props/lightstick.webp" alt="">
+  </button>
+  <p class="o-hint hand" aria-hidden="true">tap to wave it</p>
+  <div class="prop o-balloon" data-depth="-50"><img src="assets/props/latex_purple.webp" alt=""></div>
+  <div class="prop o-star" data-depth="-35"><img src="assets/props/star_gold.webp" alt=""></div>
+  <img class="o-ticket" src="assets/paper/ticket.webp" alt="A concert ticket: Srishti World Tour, the birthday edition, 16 December 2026, section ARMY, row 7, seat 97" loading="lazy">
+  <img class="o-army" src="assets/paper/st_army.webp" alt="" loading="lazy">
+  <img class="o-heart" src="assets/paper/st_heart_purple.webp" alt="" loading="lazy">
+</section>
+
+<!-- ============================================================ K-POP II: THE CUPSLEEVE EVENT -->
+<section class="scene s-cafe" id="cafe" aria-label="A birthday cupsleeve event">
+  <div class="cafe-poster">
+    <p class="kicker">a fan-made birthday event</p>
+    <h2 class="cafe-title">HAPPY <span>SRISHTI</span> DAY</h2>
+    <p class="cafe-sub">cupsleeve event · 16.12 · golden edition</p>
+    <ol class="benefits" aria-label="Event benefits">
+      <li><span>01</span> printed cupsleeve</li>
+      <li><span>02</span> photocard set</li>
+      <li><span>03</span> sticker sheet</li>
+      <li><span>04</span> a lot of love</li>
+    </ol>
+  </div>
+  <div class="prop f-gold" data-depth="-40"><img src="assets/props/star_gold.webp" alt=""></div>
+  <img class="f-cup" src="assets/props/cupsleeve.webp" alt="A paper cup wearing a purple cupsleeve printed Happy Srishti Day" loading="lazy">
+  <img class="f-golden" src="assets/paper/st_golden.webp" alt="" loading="lazy">
+  <img class="f-jk" src="assets/paper/st_jk97.webp" alt="" loading="lazy">
+  <img class="f-borahae" src="assets/paper/st_borahae.webp" alt="" loading="lazy">
+
+  <div class="pcs" aria-label="Photocards. Tap one to turn it over.">
+    <button type="button" class="pc pc0" aria-pressed="false" aria-label="Photocard: Golden">
+      <span class="pc-in"><img class="pc-f" src="assets/paper/pc_golden.webp" alt=""><img class="pc-b" src="assets/paper/pc_back.webp" alt=""></span>
+    </button>
+    <button type="button" class="pc pc1" aria-pressed="false" aria-label="Photocard: I purple you">
+      <span class="pc-in"><img class="pc-f" src="assets/paper/pc_purple.webp" alt=""><img class="pc-b" src="assets/paper/pc_back.webp" alt=""></span>
+    </button>
+    <button type="button" class="pc pc2" aria-pressed="false" aria-label="Photocard: the birthday girl">
+      <span class="pc-in"><img class="pc-f" src="assets/paper/pc_bday.webp" alt=""><img class="pc-b" src="assets/paper/pc_back.webp" alt=""></span>
+    </button>
+  </div>
+  <p class="pc-hint hand" aria-hidden="true">tap a photocard to turn it over</p>
+</section>
+
+<!-- ============================================================ K-POP III: THE DREAM CHAPTER -->
+<section class="scene s-dream" id="dream" aria-label="A dream in the clouds">
+  <picture><source type="image/avif" srcset="assets/art/sky-1200.avif 1200w, assets/art/sky-1800.avif 1800w, assets/art/sky-2600.avif 2600w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw"><img class="bg" src="assets/art/sky-1800.webp" srcset="assets/art/sky-1200.webp 1200w, assets/art/sky-1800.webp 1800w, assets/art/sky-2600.webp 2600w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw" alt="" loading="lazy" decoding="async"></picture>
+  <canvas class="sky" id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="veil v-dream" aria-hidden="true"></div>
+  <div class="floaters" aria-hidden="true">
+    <img class="fl fl1" src="assets/props/latex_lavender.webp" alt="" loading="lazy">
+    <img class="fl fl2" src="assets/props/latex_pearl.webp" alt="" loading="lazy">
+    <img class="fl fl3" src="assets/props/latex_babypink.webp" alt="" loading="lazy">
+    <img class="fl fl4" src="assets/props/star_silver_b.webp" alt="" loading="lazy">
+  </div>
+  <div class="dream-copy">
+    <p class="kicker">TXT · MOA · the dream chapter</p>
+    <img class="d-chapter" src="assets/paper/st_starchapter.webp" alt="the star chapter" loading="lazy">
+    <p class="d-story">Once upon a birthday, a wish floated up past the clouds and went looking for its star.</p>
+  </div>
+  <img class="d-pc" src="assets/paper/pc_dream.webp" alt="" loading="lazy">
+  <img class="d-moa" src="assets/paper/st_moa.webp" alt="" loading="lazy">
+  <p class="d-hint hand" aria-hidden="true">tap the sky to send a wish</p>
+</section>
+
+<!-- ============================================================ K-POP IV: POP GIRL ERA -->
+<section class="scene s-pop" id="pop" aria-label="Pop girl era">
+  <picture><source type="image/avif" srcset="assets/art/wall-1200.avif 1200w, assets/art/wall-1800.avif 1800w, assets/art/wall-2600.avif 2600w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw"><img class="bg" src="assets/art/wall-1800.webp" srcset="assets/art/wall-1200.webp 1200w, assets/art/wall-1800.webp 1800w, assets/art/wall-2600.webp 2600w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw" alt="" loading="lazy" decoding="async"></picture>
+  <div class="veil v-pop" aria-hidden="true"></div>
+  <canvas class="spots" id="spots-canvas" aria-hidden="true"></canvas>
+  <button type="button" class="p-disco" id="disco" aria-label="Spin the disco ball"><img src="assets/props/disco.webp" alt=""></button>
+  <h2 class="pop-type" aria-label="Pop girl era"><span>POP</span><span>GIRL</span><span>ERA</span></h2>
+  <p class="pop-meta">KATSEYE-inspired · birthday campaign · look 01</p>
+  <img class="p-eyekon" src="assets/paper/st_eyekon.webp" alt="" loading="lazy">
+  <img class="p-iconic" src="assets/paper/st_iconic.webp" alt="" loading="lazy">
+  <div class="prop p-heart" data-depth="-50"><img src="assets/props/heart_pink.webp" alt=""></div>
+  <img class="p-pc" src="assets/paper/pc_pop.webp" alt="" loading="lazy">
+  <p class="p-hint hand" aria-hidden="true">tap anywhere for flash</p>
+</section>
+
+<!-- ============================================================ THE GIRLY POP PARTY -->
+<section class="scene s-pink" id="pink" aria-label="The pink party">
+  <picture><source type="image/avif" srcset="assets/art/beauty-1200.avif 1200w, assets/art/beauty-1800.avif 1800w, assets/art/beauty-2600.avif 2600w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw"><img class="bg" src="assets/art/beauty-1800.webp" srcset="assets/art/beauty-1200.webp 1200w, assets/art/beauty-1800.webp 1800w, assets/art/beauty-2600.webp 2600w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw" alt="" loading="lazy" decoding="async"></picture>
+  <div class="veil v-pink" aria-hidden="true"></div>
+  <div class="bunting" data-bunting></div>
+  <div class="pink-copy">
+    <h2 class="pink-title">it's a <span>pink</span> party</h2>
+    <p class="pink-sub">TOO GLAM TO BE ORDINARY</p>
+  </div>
+  <div class="poppables" id="poppables">
+    <button type="button" class="pop-b pb0" data-wish="more pink, always"><img src="assets/props/latex_hotpink.webp" alt=""></button>
+    <button type="button" class="pop-b pb1" data-wish="zero bad hair days"><img src="assets/props/latex_red.webp" alt=""></button>
+    <button type="button" class="pop-b pb2" data-wish="front row seats"><img src="assets/props/latex_chrome.webp" alt=""></button>
+    <button type="button" class="pop-b pb3" data-wish="a playlist with no skips"><img src="assets/props/latex_babypink.webp" alt=""></button>
+    <button type="button" class="pop-b pb4" data-wish="cherries on everything"><img src="assets/props/latex_pearl.webp" alt=""></button>
+  </div>
+  <img class="k-bow" src="assets/props/bow_pink.webp" alt="" loading="lazy">
+  <img class="k-cherry" src="assets/props/cherries_b.webp" alt="" loading="lazy">
+  <img class="k-herday" src="assets/paper/st_herday.webp" alt="" loading="lazy">
+  <img class="k-main" src="assets/paper/st_maincharacter.webp" alt="" loading="lazy">
+  <p class="k-hint hand" aria-hidden="true">pop a balloon, find a wish</p>
+</section>
+
+<!-- ============================================================ THE DARK ROMANTIC MOMENT -->
+<section class="scene s-dark" id="dark" aria-label="A little dark romance">
+  <picture><source type="image/avif" srcset="assets/art/roses-1200.avif 1200w, assets/art/roses-1800.avif 1800w, assets/art/roses-2600.avif 2600w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw"><img class="bg" src="assets/art/roses-1800.webp" srcset="assets/art/roses-1200.webp 1200w, assets/art/roses-1800.webp 1800w, assets/art/roses-2600.webp 2600w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw" alt="" loading="lazy" decoding="async"></picture>
+  <div class="lace lace-top" aria-hidden="true"></div>
+  <div class="lace lace-bot" aria-hidden="true"></div>
+  <div class="prop dk-heart" data-depth="-40"><img src="assets/props/heart_red_b.webp" alt=""></div>
+  <img class="dk-bow" src="assets/props/bow_red.webp" alt="" loading="lazy">
+  <div class="dark-copy">
+    <p class="dk-kicker">the dark romance chapter</p>
+    <h2 class="dk-title"><span>A little sweet.</span><span>A little dangerous.</span></h2>
+    <p class="dk-sub">Pretty things have a dark side.</p>
+  </div>
+  <div class="dark-shade" id="dark-shade" aria-hidden="true"></div>
+</section>
+
+<!-- ============================================================ THE LITTLE GALLERY -->
+<section class="scene s-wall" id="wall" aria-label="The party photo wall">
+  <picture><source type="image/avif" srcset="assets/art/wallpaper-1200.avif 1200w, assets/art/wallpaper-1800.avif 1800w, assets/art/wallpaper-2880.avif 2880w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw"><img class="bg" src="assets/art/wallpaper-1800.webp" srcset="assets/art/wallpaper-1200.webp 1200w, assets/art/wallpaper-1800.webp 1800w, assets/art/wallpaper-2880.webp 2880w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw" alt="" loading="lazy" decoding="async"></picture>
+  <canvas class="fairy" id="fairy-canvas" aria-hidden="true"></canvas>
+  <header class="wall-head">
+    <p class="wall-script">the little gallery</p>
+    <p class="kicker dark">snapshots from the party · tap to turn over</p>
+  </header>
+  <div class="line line1" aria-hidden="true"></div>
+  <div class="line line2" aria-hidden="true"></div>
+  <div class="pols">
+    <button type="button" class="pol pl0" aria-pressed="false"><span class="pol-in"><img class="pol-f" src="assets/paper/pol_cake.webp" alt="Polaroid: the cake"><img class="pol-b" src="assets/paper/polback_0.webp" alt=""></span><img class="pin" src="assets/paper/pin.webp" alt=""></button>
+    <button type="button" class="pol pl1" aria-pressed="false"><span class="pol-in"><img class="pol-f" src="assets/paper/pol_cup.webp" alt="Polaroid: the cupsleeve"><img class="pol-b" src="assets/paper/polback_1.webp" alt=""></span><img class="pin" src="assets/paper/pin.webp" alt=""></button>
+    <button type="button" class="pol pl2" aria-pressed="false"><span class="pol-in"><img class="pol-f" src="assets/paper/pol_balloons.webp" alt="Polaroid: the balloon wall"><img class="pol-b" src="assets/paper/polback_2.webp" alt=""></span><img class="pin" src="assets/paper/pin.webp" alt=""></button>
+    <button type="button" class="pol pl3" aria-pressed="false"><span class="pol-in"><img class="pol-f" src="assets/paper/pol_disco.webp" alt="Polaroid: the disco ball"><img class="pol-b" src="assets/paper/polback_3.webp" alt=""></span><img class="pin" src="assets/paper/pin.webp" alt=""></button>
+    <button type="button" class="pol pl4" aria-pressed="false"><span class="pol-in"><img class="pol-f" src="assets/paper/pol_sky.webp" alt="Polaroid: the dreamy sky"><img class="pol-b" src="assets/paper/polback_4.webp" alt=""></span><img class="pin" src="assets/paper/pin.webp" alt=""></button>
+    <button type="button" class="pol pl5" aria-pressed="false"><span class="pol-in"><img class="pol-f" src="assets/paper/pol_today.webp" alt="Polaroid: still developing, saved for a photo of today"><img class="pol-b" src="assets/paper/polback_5.webp" alt=""></span><img class="pin" src="assets/paper/pin.webp" alt=""></button>
+  </div>
+  <img class="w-tape" src="assets/paper/tape_cherries.webp" alt="" loading="lazy">
+  <img class="w-ticket" src="assets/paper/st_vip.webp" alt="" loading="lazy">
+</section>
+
+<!-- ============================================================ THE LETTER -->
+<section class="scene s-letter" id="letter" aria-label="A birthday letter">
+  <picture><source type="image/avif" srcset="assets/art/letterbg-1200.avif 1200w, assets/art/letterbg-1800.avif 1800w, assets/art/letterbg-2880.avif 2880w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw"><img class="bg" src="assets/art/letterbg-1800.webp" srcset="assets/art/letterbg-1200.webp 1200w, assets/art/letterbg-1800.webp 1800w, assets/art/letterbg-2880.webp 2880w" sizes="(max-aspect-ratio: 1/1) 100vh, 100vw" alt="" loading="lazy" decoding="async"></picture>
+  <div class="letter-wrap">
+    <img class="l-env" src="assets/paper/env_back.webp" alt="">
+    <article class="letter" id="letter-card">
+      <img class="l-paper" src="assets/paper/letter.webp" alt="">
+      <div class="l-ink">
+        <p class="l-greet">Dear Srishti,</p>
+        <p>I hope this year is full of beautiful surprises, ridiculously good music, new adventures, little moments of happiness, and everything that makes you smile.</p>
+        <p>Keep being wonderfully, unapologetically yourself.</p>
+        <p>Never lose your sparkle, your creativity, or that little bit of chaos that makes you so uniquely you.</p>
+        <p>You deserve a year as lovely as the person you're becoming.</p>
+        <p class="l-sign">Happy Birthday. ♡</p>
+      </div>
+      <img class="l-bow" src="assets/props/bow_pink.webp" alt="">
+      <img class="l-tape" src="assets/paper/tape_pink.webp" alt="">
+      <img class="l-heart" src="assets/paper/st_heart_red.webp" alt="">
+    </article>
+    <img class="l-envfront" src="assets/paper/env_front.webp" alt="">
+  </div>
+  <img class="l-cherry" src="assets/props/cherries_a.webp" alt="" loading="lazy">
+</section>
+
+<!-- ============================================================ THE FINALE -->
+<section class="scene s-finale" id="finale" aria-label="The party finale">
+  <canvas class="beams" id="beams-canvas" aria-hidden="true"></canvas>
+  <div class="bunting f-bunt" data-bunting></div>
+  <div class="fin-words" aria-label="Happy birthday">
+    <img class="w-happy" src="assets/props/word_happy.webp" alt="" loading="lazy">
+    <img class="w-bday" src="assets/props/word_birthday.webp" alt="" loading="lazy">
+  </div>
+  <div class="fin-balloons" aria-hidden="true">
+    <img class="fb fb0" src="assets/props/latex_red.webp" alt="" loading="lazy">
+    <img class="fb fb1" src="assets/props/latex_purple.webp" alt="" loading="lazy">
+    <img class="fb fb2" src="assets/props/heart_red_a.webp" alt="" loading="lazy">
+    <img class="fb fb3" src="assets/props/latex_hotpink.webp" alt="" loading="lazy">
+    <img class="fb fb4" src="assets/props/star_silver_a.webp" alt="" loading="lazy">
+    <img class="fb fb5" src="assets/props/latex_chrome.webp" alt="" loading="lazy">
+    <img class="fb fb6" src="assets/props/star_gold.webp" alt="" loading="lazy">
+    <img class="fb fb7" src="assets/props/latex_babypink.webp" alt="" loading="lazy">
+  </div>
+  <button type="button" class="cake" id="cake" aria-label="Blow out the candles">
+    <img class="cake-img" src="assets/props/cake.webp" alt="A pink two-tier birthday cake with cherries, red piping and Srishti written on it" loading="lazy">
+    <span class="flames" id="flames" aria-hidden="true"></span>
+  </button>
+  <img class="f-wish" src="assets/paper/st_wish.webp" alt="" loading="lazy">
+  <p class="f-hint hand" id="f-hint">close your eyes, make a wish, tap the cake</p>
+  <div class="fin-name" aria-hidden="true">
+    <img src="assets/props/name_0.webp" alt=""><img src="assets/props/name_1.webp" alt=""><img src="assets/props/name_2.webp" alt=""><img src="assets/props/name_3.webp" alt=""><img src="assets/props/name_4.webp" alt=""><img src="assets/props/name_5.webp" alt=""><img src="assets/props/name_6.webp" alt="">
+  </div>
+  <div class="fin-end">
+    <p class="fin-line">Make it a beautiful year.</p>
+    <button type="button" class="relight" id="relight">light the candles again</button>
+  </div>
+  <p class="sr-only" id="fin-live" aria-live="polite"></p>
+</section>
+
+</main>
+
+<script>window.CAKE_WICKS = [[0.5, 0.0146], [0.6393, 0.0414], [0.5668, 0.0355], [0.4332, 0.0355], [0.3607, 0.0414], [0.4272, 0.0479], [0.5728, 0.0479]];</script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/CustomEase.min.js"></script>
+<script src="js/motion.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/party.js"></script>
+</body>
+</html>

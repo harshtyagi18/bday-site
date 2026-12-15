@@ -1,0 +1,455 @@
+/* The Srishti Birthday Party
+   Mobile first. Every scene is one full screen, composed like a page of a fan-made photobook. */
+
+@font-face { font-family: "Bagel"; src: url(../assets/fonts/bagel.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Ballet"; src: url(../assets/fonts/ballet.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Bodoni"; src: url(../assets/fonts/bodoni.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Bodoni"; src: url(../assets/fonts/bodoni-italic.woff2) format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Dela"; src: url(../assets/fonts/dela.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Pen"; src: url(../assets/fonts/pen.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Caveat"; src: url(../assets/fonts/caveat.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(../assets/fonts/inter.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+
+:root {
+  --cherry: #C8102E;
+  --hot: #FF2E7E;
+  --baby: #FFC4D6;
+  --burgundy: #5A0A1E;
+  --lav: #C8B3FF;
+  --purple: #6A2BD1;
+  --silver: #D9D6E0;
+  --cream: #FFF6EE;
+  --ink: #1A0B10;
+  --ease: cubic-bezier(.2, .9, .2, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-snap-type: y proximity; -webkit-text-size-adjust: 100%; background: #1A0510; }
+body { margin: 0; color: var(--cream); font-family: "Bodoni", Georgia, serif; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+body.is-sealed { overflow: hidden; height: 100svh; }
+img { display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 90; pointer-events: none; }
+#flash { position: fixed; inset: 0; z-index: 95; background: #fff; opacity: 0; pointer-events: none; }
+
+/* ------------------------------------------------------------------ scenes */
+.scene { position: relative; height: 100svh; min-height: 620px; overflow: hidden; isolation: isolate; scroll-snap-align: start; }
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; }
+.veil { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.prop { position: absolute; will-change: transform; pointer-events: none; }
+.prop img { width: 100%; height: auto; }
+:where(.scene) > img { position: absolute; height: auto; }
+
+.hand { font-family: "Pen", "Caveat", cursive; font-size: 27px; line-height: 1; color: #fff; text-shadow: 0 2px 10px rgba(60, 0, 20, .45); margin: 0; }
+.kicker { margin: 0; font: italic 500 16px/1.25 "Bodoni", serif; letter-spacing: .01em; color: #fff; opacity: .92; }
+.kicker.dark { color: var(--burgundy); }
+
+/* idle life: every decoration bobs a little, each at its own pace */
+
+/* entrances: decorations drop, pop or rise in when a scene arrives */
+
+/* ================================================================== 1. THE INVITATION */
+.s-invite { background: #5A0A1E; }
+.s-invite .bg { object-position: 50% 40%; }
+.v-invite { background: radial-gradient(120% 70% at 50% 50%, transparent 35%, rgba(40, 0, 12, .55) 100%); }
+
+.inv-to { position: absolute; top: 9%; left: 0; right: 0; text-align: center; font-size: 34px; rotate: -3deg; z-index: 6; }
+
+.env { --W: min(88vw, 560px); position: absolute; width: var(--W); height: calc(var(--W) * .691); left: calc(50% - var(--W) / 2); top: calc(52% - var(--W) * .3455); }
+.env > * { position: absolute; }
+.env-back { inset: 0; width: 100%; height: 100%; z-index: 1; filter: drop-shadow(8px 20px 26px rgba(40, 0, 12, .55)); }
+.env-front { inset: 0; width: 100%; height: 100%; z-index: 3; }
+.env-flap { top: 0; left: 0; width: 100%; height: 63%; z-index: 4; transform-origin: 50% 0; transform-style: preserve-3d; }
+.env-flap img { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; }
+.flap-in { transform: rotateX(180deg); }
+.env-bow { left: 50%; top: 61%; width: 38%; z-index: 6;  filter: drop-shadow(0 8px 10px rgba(60, 0, 15, .45)); }
+.env-bow img { width: 100%; }
+.env-stamp { right: 5%; bottom: 9%; width: 20%; z-index: 5; transform: rotate(6deg); filter: drop-shadow(0 3px 4px rgba(80, 0, 20, .35)); }
+.env-address { left: 7%; bottom: 10%; z-index: 5; font-size: clamp(20px, 5.6vw, 30px); color: #8E0D2C; text-shadow: none; transform: rotate(-2deg); }
+.env-sticker { left: -6%; bottom: -8%; width: 22%; z-index: 7; transform: rotate(-14deg); }
+.env-sparkle { right: -6%; top: -12%; width: 22%; z-index: 7; }
+
+.card { --s: 1; container-type: inline-size; left: 5%; width: 90%; top: 4%; aspect-ratio: 1080 / 1620; z-index: 2; transform-origin: 50% 50%; clip-path: inset(-20% -20% 53% -20%); }
+.card-paper { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 14px 24px rgba(50, 0, 14, .45)); }
+.card-ink { position: absolute; inset: 9% 10% 8%; display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--burgundy); }
+.card-invited { width: 64cqw; margin: 0 0 .5cqw; rotate: -4deg; filter: drop-shadow(0 .6cqw .4cqw rgba(80, 0, 20, .2)); }
+.card-the { margin: 1cqw 0 -3cqw; font: 400 11cqw/1 "Ballet", cursive; color: var(--cherry); }
+.card-name { margin: 0; font: 400 19.5cqw/1 "Bagel", sans-serif; letter-spacing: -.01em; }
+.card-name span {
+  background: linear-gradient(100deg, #FF2E7E 0%, #FF7DB3 28%, #FFE1EE 38%, #FF4D94 48%, #E0105A 70%, #FF7DB3 100%) 0 0 / 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 .7cqw 0 #8E0D2C) drop-shadow(0 1.2cqw 1.2cqw rgba(120, 0, 40, .25));
+
+}
+.card-party { margin: 2cqw 0 0; font: 800 7.6cqw/1 "Bodoni", serif; letter-spacing: .14em; color: var(--cherry); }
+.card-tag { margin: 3cqw 0 0; padding: 2.6cqw 0 0; border-top: .4cqw solid rgba(200, 16, 46, .5); font: italic 500 4.8cqw/1.3 "Bodoni", serif; color: var(--burgundy); }
+.card-details { margin: auto 0 0; display: grid; gap: 1.8cqw; width: 100%; }
+.card-details div { display: grid; grid-template-columns: 30% 1fr; align-items: baseline; text-align: left; gap: 3cqw; }
+.card-details dt { font: 700 3.3cqw/1.25 "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--cherry); text-align: right; }
+.card-details dd { margin: 0; font: italic 500 4.3cqw/1.25 "Bodoni", serif; color: var(--ink); }
+.card-cherry { position: absolute; right: -12%; top: -8%; width: 30%; rotate: 12deg; filter: drop-shadow(0 8px 10px rgba(60, 0, 10, .35)); opacity: 0; }
+
+.inv-hint { position: absolute; left: 0; right: 0; top: calc(52% + min(88vw, 560px) * .37); text-align: center; z-index: 6; }
+.scribble-arrow { display: block; width: 92px; margin: 0 auto 4px; transform: scaleX(-1) rotate(-12deg); fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 6px rgba(60, 0, 20, .5)); }
+.inv-scroll { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); text-align: center; z-index: 8; opacity: 0; }
+
+/* the opening */
+
+/* ================================================================== 2. THE COVER STAR */
+.s-cover { background: #E0307A; }
+.v-cover { background: radial-gradient(70% 40% at 50% 40%, rgba(255, 255, 255, 0), rgba(60, 0, 20, .18) 100%), linear-gradient(180deg, rgba(90, 0, 35, .55) 0%, rgba(80, 0, 28, .3) 22%, rgba(80, 0, 28, .3) 70%, rgba(90, 0, 35, .48) 100%); }
+.mag { position: absolute; top: 3.6%; left: 0; right: 0; text-align: center; z-index: 1; }
+.mag-kicker { margin: 0 0 2px; font: italic 500 15px/1.2 "Bodoni", serif; color: #fff; }
+.mag-title { position: relative; display: inline-block; margin: 0; font: 900 15.6vw/.9 "Bodoni", serif; font-variation-settings: "opsz" 96; letter-spacing: -.035em; color: #fff; text-shadow: 0 3px 0 rgba(120, 0, 50, .35); }
+.mt-the { position: absolute; left: -2%; top: -38%; font: 400 .5em/1 "Ballet", cursive; letter-spacing: 0; color: #FFE3EE; rotate: -8deg; }
+.mt-girl { position: absolute; right: -3%; bottom: -62%; font: 400 .78em/1 "Ballet", cursive; letter-spacing: 0; color: #fff; text-shadow: 0 3px 0 #C8102E, 0 0 22px rgba(255, 46, 126, .9); rotate: -6deg; z-index: 2; }
+.c-heart { left: -7%; top: 13%; width: 30vw; --d: .25s; z-index: 2; }
+.c-star { right: -10%; top: 12%; width: 34vw; --d: .35s; z-index: 2; }
+.c-gold { right: -2%; top: 60%; width: 25vw; --d: .55s; z-index: 4; }
+.c-pinkheart { left: -4%; top: 58%; width: 25vw; --d: .6s; z-index: 4; }
+.c-latex1 { right: -14%; top: 50%; width: 30vw; --d: .1s; z-index: 1; }
+.c-latex2 { left: -18%; top: 34%; width: 30vw; --d: .2s; z-index: 1; }
+.name-balloons { position: absolute; inset: 0; margin: 0; z-index: 3; pointer-events: none; }
+.nb { position: absolute; pointer-events: auto; rotate: var(--r, 0deg); }
+.nb img { width: 100%; filter: drop-shadow(12px 24px 18px rgba(60, 0, 22, .34)); }
+.nb0 { left: 8%; top: 23%; width: 29vw; --r: -8deg; --delay: -1s; }
+.nb1 { left: 33%; top: 21.5%; width: 29vw; --r: 5deg; --delay: -3s; --dur: 6.6s; }
+.nb2 { left: 60%; top: 24%; width: 19vw; --r: -4deg; --delay: -2s; }
+.nb3 { left: -1%; top: 43%; width: 29vw; --r: 7deg; --delay: -4s; --dur: 7s; }
+.nb4 { left: 22%; top: 41.5%; width: 29vw; --r: -6deg; --delay: -.5s; }
+.nb5 { left: 46%; top: 44%; width: 29vw; --r: 6deg; --delay: -2.5s; --dur: 6.3s; }
+.nb6 { left: 72%; top: 42%; width: 19vw; --r: -7deg; --delay: -1.5s; }
+.c-hat { left: 41%; top: 15.6%; width: 16vw; z-index: 4; transform-origin: 50% 90%; filter: drop-shadow(0 8px 8px rgba(90, 0, 35, .35)); }
+.coverlines { position: absolute; left: 5%; top: 66.5%; width: 52vw; margin: 0; padding: 0; list-style: none; z-index: 5; display: grid; gap: 8px; }
+.coverlines li { font: italic 500 15px/1.2 "Bodoni", serif; color: #fff; text-shadow: 0 1px 8px rgba(80, 0, 30, .6); }
+.coverlines li:nth-child(3) { display: none; }
+.coverlines b { display: block; font: 800 12.5px/1.1 "Inter", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #FFE3EE; }
+.c-gifts { left: 26%; bottom: -3%; width: 80vw; z-index: 4; filter: drop-shadow(0 -6px 20px rgba(90, 0, 35, .25)); }
+.c-barcode { left: 4%; bottom: 3%; width: 25vw; rotate: -5deg; z-index: 6; }
+.c-limited { right: 3%; top: 15.5%; width: 21vw; rotate: 10deg; z-index: 5; }
+.c-korean { right: 4%; top: 64%; width: 38vw; rotate: -6deg; z-index: 6; }
+
+/* ================================================================== 3. THE PURPLE OCEAN */
+.s-ocean { background: #12041F; }
+.s-ocean .bg-top { height: 64%; object-position: 50% 30%; }
+.ocean { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 58%; z-index: -1; }
+.v-ocean { background: linear-gradient(180deg, rgba(18, 4, 31, .75) 0%, rgba(18, 4, 31, .1) 30%, rgba(18, 4, 31, .2) 52%, rgba(18, 4, 31, .0) 62%), radial-gradient(90% 45% at 50% 55%, rgba(150, 80, 255, .25), transparent 70%); }
+.ocean-head { position: absolute; top: 5.5%; left: 0; right: 0; text-align: center; z-index: 3; }
+.big-hangul { margin: 0; font: 400 25vw/1.02 "Bagel", sans-serif; color: #F3E9FF; text-shadow: 0 0 22px rgba(170, 110, 255, .9), 0 0 60px rgba(140, 60, 255, .7); }
+.script { margin: -2vw 0 0; font: 400 10vw/1 "Ballet", cursive; color: #fff; text-shadow: 0 0 16px rgba(200, 160, 255, .9); }
+.o-stick { position: absolute; right: 3%; top: 33%; width: 36vw; z-index: 4; transform-origin: 50% 90%; }
+.o-stick img { width: 100%; filter: drop-shadow(0 0 26px rgba(160, 90, 255, .9)); }
+.o-hint { position: absolute; right: 7%; top: 30%; font-size: 23px; z-index: 5; rotate: -6deg; }
+.o-balloon { left: -8%; top: 30%; width: 36vw; --d: .3s; z-index: 2; }
+.o-star { left: 31%; top: 34%; width: 25vw; --d: .5s; z-index: 2; }
+.o-ticket { left: 3%; bottom: 7%; width: 92vw; rotate: -5deg; z-index: 5; filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .5)); }
+.o-army { left: 5%; bottom: 31%; width: 34vw; rotate: -9deg; z-index: 6; }
+.o-heart { right: 6%; bottom: 25%; width: 17vw; rotate: 12deg; z-index: 6; }
+
+/* ================================================================== 4. THE CUPSLEEVE EVENT */
+.s-cafe { background: #EDE2FF url(../assets/art/cafebg-2400.webp) center / cover; background-image: image-set(url(../assets/art/cafebg-2400.avif) type("image/avif"), url(../assets/art/cafebg-2400.webp) type("image/webp")); }
+@media (max-width: 899px) { .s-cafe { background-image: image-set(url(../assets/art/cafebg-1600.avif) type("image/avif"), url(../assets/art/cafebg-1600.webp) type("image/webp")); } }
+.cafe-poster { position: absolute; top: 5%; left: 6%; right: 6%; z-index: 3; color: #3A0F7A; }
+.cafe-poster .kicker { color: #6A2BD1; }
+.cafe-title { margin: 4px 0 0; font: 400 15.5vw/.9 "Bagel", sans-serif; color: #5B1FB0; letter-spacing: -.01em; text-shadow: 3px 3px 0 #fff, 6px 6px 0 #FFB3D2; }
+.cafe-title span { display: block; color: var(--hot); }
+.cafe-sub { margin: 10px 0 0; font: italic 600 17px/1.2 "Bodoni", serif; color: #3A0F7A; }
+.benefits { margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; width: 78vw; }
+.benefits li { font: 500 16px/1.15 "Pen", cursive; font-size: 22px; color: #3A0F7A; display: flex; gap: 6px; align-items: baseline; }
+.benefits span { font: 400 14px/1 "Bagel", sans-serif; color: #fff; background: var(--purple); border-radius: 99px; padding: 3px 7px 2px; }
+.f-gold { right: -4%; top: 24%; width: 30vw; --d: .3s; z-index: 2; }
+.f-cup { left: -1%; bottom: 2%; width: 46vw; z-index: 3; }
+.f-golden { left: 6%; bottom: 46%; width: 40vw; rotate: -8deg; z-index: 5; }
+.f-jk { left: 38%; bottom: 40%; width: 26vw; rotate: 9deg; z-index: 5; }
+.f-borahae { left: 2%; bottom: 3%; width: 30vw; rotate: -10deg; z-index: 6; }
+
+.pcs { position: absolute; right: 2%; bottom: 7%; width: 54vw; height: 46vw; z-index: 6; }
+.pc { position: absolute; bottom: 0; width: 28vw; aspect-ratio: 660 / 1020; perspective: 900px; transform-origin: 50% 100%; }
+.pc0 { left: 0; rotate: -14deg; } .pc1 { left: 13vw; rotate: -2deg; bottom: 3vw; } .pc2 { left: 26vw; rotate: 11deg; }
+.pc-in { position: absolute; inset: 0; transform-style: preserve-3d; }
+.pc-in img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 6%; backface-visibility: hidden; box-shadow: 0 10px 22px rgba(40, 0, 60, .35); }
+.pc-b { transform: rotateY(180deg); }
+.pc::after { content: ""; position: absolute; inset: 0; border-radius: 6%; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .45) 45%, rgba(190, 220, 255, .3) 52%, transparent 62%) calc(var(--hx, .5) * 100%) 0 / 250% 100%; mix-blend-mode: screen; }
+.pc-hint { position: absolute; right: 5%; bottom: calc(7% + 50vw); font-size: 21px; color: #5B1FB0; text-shadow: none; rotate: 4deg; z-index: 6; }
+
+/* ================================================================== 5. THE DREAM CHAPTER */
+.s-dream { background: #8C7BC8; }
+.s-dream .bg { object-position: 40% 50%; }
+.sky { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.v-dream { background: radial-gradient(70% 34% at 50% 34%, rgba(70, 44, 140, .34), transparent 75%), linear-gradient(180deg, rgba(60, 40, 130, .35), transparent 40%, transparent 70%, rgba(80, 50, 150, .3)); }
+.floaters { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.fl { position: absolute; top: 0; will-change: transform; }
+.fl1 { left: 4%; width: 26vw; --t: 24s; --d: -6s; }
+.fl2 { left: 64%; width: 22vw; --t: 30s; --d: -18s; }
+.fl3 { left: 38%; width: 18vw; --t: 27s; --d: -2s; }
+.fl4 { left: 76%; width: 20vw; --t: 22s; --d: -12s; }
+.dream-copy { position: absolute; top: 9%; left: 7%; right: 7%; text-align: center; z-index: 3; }
+.d-chapter { width: 74vw; margin: 6px auto 0; }
+.d-story { margin: 10px auto 0; max-width: 32ch; font: italic 500 21px/1.35 "Bodoni", serif; color: #fff; text-shadow: 0 1px 2px rgba(50, 26, 110, .6), 0 2px 16px rgba(50, 30, 120, .7); }
+.dream-copy .kicker { text-shadow: 0 1px 2px rgba(50, 26, 110, .6), 0 0 12px rgba(50, 30, 120, .6); }
+.d-pc { right: 7%; bottom: 13%; width: 36vw; border-radius: 6%; rotate: 8deg; z-index: 2; box-shadow: 0 16px 30px rgba(50, 30, 120, .35); }
+.d-moa { left: 8%; bottom: 20%; width: 34vw; rotate: -10deg; z-index: 3; }
+.d-hint { position: absolute; left: 0; right: 0; bottom: 4%; text-align: center; z-index: 3; }
+
+/* ================================================================== 6. POP GIRL ERA */
+.s-pop { background: #FF5CA8; }
+.v-pop { background: radial-gradient(85% 55% at 30% 46%, rgba(110, 0, 45, .42), transparent 72%), linear-gradient(180deg, rgba(255, 40, 140, .22), rgba(255, 80, 160, .05) 40%, rgba(120, 0, 60, .38)); }
+.s-pop.flashed .bg { filter: brightness(1.18) contrast(1.12) saturate(1.1); }
+.spots { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; mix-blend-mode: screen; }
+.p-disco { position: absolute; right: -8%; top: -7%; width: 48vw; z-index: 2; transform-origin: 50% 0; }
+.p-disco img { width: 100%; filter: drop-shadow(0 18px 24px rgba(90, 0, 50, .45)); }
+.pop-type { position: absolute; left: 4%; top: 25%; margin: 0; display: flex; flex-direction: column; font: 400 27vw/.8 "Dela", sans-serif; letter-spacing: -.02em; z-index: 3; }
+.pop-type span {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFE0EF 35%, #FF6FB0 50%, #FFFFFF 62%, #FFC6E0 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(5px 5px 0 #B3004F) drop-shadow(0 10px 18px rgba(100, 0, 40, .35));
+}
+.pop-type span:nth-child(2) { padding-left: 9vw; }
+.pop-meta { position: absolute; left: 6%; right: 6%; top: calc(25% + 71vw); margin: 0; font: italic 600 17px/1.2 "Bodoni", serif; color: #fff; text-shadow: 0 2px 10px rgba(120, 0, 60, .6); z-index: 3; }
+.p-eyekon { left: 5%; bottom: 8%; width: 44vw; rotate: -7deg; z-index: 4; }
+.p-iconic { right: 5%; top: 21%; width: 36vw; rotate: 9deg; z-index: 4; }
+.p-heart { right: -3%; top: 46%; width: 30vw; --d: .4s; z-index: 2; }
+.p-pc { right: 8%; bottom: 5%; width: 33vw; border-radius: 6%; rotate: -7deg; z-index: 3; box-shadow: 0 16px 30px rgba(100, 0, 50, .4); }
+.p-hint { position: absolute; left: 6%; bottom: 3%; font-size: 21px; z-index: 5; }
+
+/* ================================================================== 7. THE PINK PARTY */
+.s-pink { background: #F7B6C8; }
+.s-pink .bg { object-position: 52% 50%; }
+.v-pink { background: linear-gradient(180deg, rgba(255, 70, 140, .5) 0%, rgba(255, 120, 170, .1) 35%, transparent 60%, rgba(160, 0, 50, .25) 100%); }
+.bunting { position: absolute; left: -10%; top: -1%; width: 120vw; aspect-ratio: 100 / 16; z-index: 4; pointer-events: none; }
+.twine { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 2px rgba(80, 0, 30, .25)); }
+.pennant { position: absolute; width: var(--pw, 6.6%); transform-origin: 50% 6%; will-change: transform; filter: drop-shadow(1px 5px 5px rgba(90, 0, 35, .28)); }
+.b-bow { position: absolute; width: 3.6%; translate: -50% -42%; z-index: 2; filter: drop-shadow(0 3px 3px rgba(90, 0, 35, .3)); }
+.pink-copy { position: absolute; top: 15%; left: 0; right: 0; text-align: center; z-index: 3; }
+.pink-title { margin: 0; font: 400 15vw/.92 "Bagel", sans-serif; color: #fff; text-shadow: 0 4px 0 #E0105A, 0 8px 0 #9A0039, 0 14px 22px rgba(120, 0, 40, .4); }
+.pink-title span { color: #FFE3EE; }
+.pink-sub { margin: 12px 0 0; font: 400 16px/1 "Dela", sans-serif; letter-spacing: .06em; color: #fff; text-shadow: 0 2px 8px rgba(150, 0, 50, .6); }
+.poppables { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.pop-b { position: absolute; pointer-events: auto; }
+.pop-b img { width: 100%; }
+.pb0 { left: 2%; top: 38%; width: 30vw; --delay: -1s; }
+.pb1 { left: 36%; top: 44%; width: 28vw; --delay: -3s; --dur: 6s; }
+.pb2 { left: 68%; top: 36%; width: 29vw; --delay: -2s; }
+.pb3 { left: 15%; top: 60%; width: 25vw; --delay: -4s; --dur: 5.6s; }
+.pb4 { left: 57%; top: 62%; width: 26vw; --delay: -.5s; --dur: 6.4s; }
+.pop-b.popped { pointer-events: none; }
+.wish-tag { position: absolute; z-index: 7; padding: 9px 14px 8px; background: #FFF6EE url(../assets/paper/glitter.webp) 0 0 / 160px; color: var(--cherry); font: 400 25px/1 "Pen", cursive; border-radius: 4px; box-shadow: 0 8px 18px rgba(120, 0, 40, .3);  white-space: nowrap; pointer-events: none; }
+.wish-tag::before { content: ""; position: absolute; left: 50%; top: -18px; width: 2px; height: 18px; background: #C9C6D3; }
+.k-bow { left: -4%; top: 23%; width: 30vw; rotate: -18deg; z-index: 4; }
+.k-cherry { right: 4%; bottom: 11%; width: 17vw; rotate: 10deg; z-index: 4; }
+.k-herday { left: 4%; bottom: 6%; width: 38vw; rotate: -7deg; z-index: 6; }
+.k-main { right: 3%; bottom: 5%; width: 44vw; rotate: 5deg; z-index: 6; }
+.k-hint { position: absolute; left: 0; right: 0; bottom: 21%; text-align: center; z-index: 6; }
+
+/* ================================================================== 8. THE DARK ROMANCE */
+.s-dark { background: #12030A; }
+.s-dark .bg { filter: saturate(1.15) contrast(1.05); }
+.lace { position: absolute; left: 0; right: 0; height: 64px; background: url(../assets/paper/lace.webp) repeat-x 0 0 / auto 100%; z-index: 4; pointer-events: none; }
+.lace-top { top: 0; }
+.lace-bot { bottom: 0; transform: scaleY(-1); }
+.dk-heart { right: -12%; top: 9%; width: 50vw; --d: .3s; z-index: 1; filter: brightness(.85) saturate(1.1); }
+.dk-bow { left: 2%; bottom: 7%; width: 34vw; rotate: -12deg; z-index: 3; filter: brightness(.8); }
+.dark-copy { position: absolute; left: 7%; right: 7%; top: 31%; z-index: 3; }
+.dk-kicker { margin: 0; font: 400 9vw/1 "Ballet", cursive; color: #FFB3C7; text-shadow: 0 0 18px rgba(255, 60, 100, .5); }
+.dk-title { margin: 8px 0 0; font: italic 600 12.5vw/.98 "Bodoni", serif; font-variation-settings: "opsz" 96; color: #FFE6EC; text-shadow: 0 0 28px rgba(200, 10, 50, .55); }
+.dk-title span { display: block; }
+.dk-title span + span { color: #FF5A7A; padding-left: 8vw; }
+.dk-sub { margin: 14px 0 0; font: 500 18px/1.3 "Bodoni", serif; color: #FFD5DE; opacity: .85; }
+.dark-shade { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at var(--mx, 60%) var(--my, 45%), rgba(10, 0, 4, 0) 0, rgba(10, 0, 4, .15) 22vmax, rgba(12, 0, 5, .82) 46vmax); }
+
+/* ================================================================== 9. THE LITTLE GALLERY */
+.s-wall { background: #FBEFE9; }
+.fairy { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.wall-head { position: absolute; top: 4%; left: 0; right: 0; text-align: center; z-index: 3; }
+.wall-script { margin: 0; font: 400 13vw/1 "Ballet", cursive; color: var(--cherry); }
+.pols { position: absolute; inset: 0; z-index: 2; }
+.pol { position: absolute; width: 30vw; aspect-ratio: 700 / 850; perspective: 900px; transform-origin: 50% 0; rotate: var(--r, 0deg); }
+.pol-in { position: absolute; inset: 0; transform-style: preserve-3d; }
+.pol-in img { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; filter: drop-shadow(0 8px 10px rgba(90, 20, 40, .28)); }
+.pol-b { transform: rotateY(180deg); }
+.pol .pin { position: absolute; left: 50%; top: -6%; width: 12%; translate: -50% 0; z-index: 2; }
+.pl0 { left: 3%; top: 24%; --r: -5deg; } .pl1 { left: 35%; top: 27%; --r: 3deg; } .pl2 { left: 67%; top: 24%; --r: 6deg; }
+.pl3 { left: 3%; top: 58%; --r: 4deg; } .pl4 { left: 35%; top: 61%; --r: -4deg; } .pl5 { left: 67%; top: 58%; --r: -2deg; }
+.w-tape { left: -4%; bottom: 2%; width: 50vw; rotate: -8deg; z-index: 3; }
+.w-ticket { right: 4%; bottom: 3%; width: 25vw; rotate: 10deg; z-index: 3; }
+
+/* ================================================================== 10. THE LETTER */
+.s-letter { background: #F9C9D6; }
+.letter-wrap { position: absolute; left: 50%; top: 50%; width: min(88vw, 540px); height: calc(min(88vw, 540px) * 1.44); translate: -50% -50%; }
+.letter-wrap > img { position: absolute; }
+.l-env { left: -8%; bottom: -12%; width: 70%; rotate: -10deg; z-index: 0; filter: drop-shadow(0 10px 18px rgba(120, 0, 40, .3)); }
+.l-envfront { left: -8%; bottom: -12%; width: 70%; rotate: -10deg; z-index: 0; }
+.letter { position: absolute; inset: 0; container-type: inline-size; z-index: 1; transform-origin: 50% 100%; }
+.l-paper { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 18px 28px rgba(120, 0, 40, .3)); }
+.l-ink { position: absolute; inset: 13% 10% 7% 17%; font: 500 5.05cqw/1.36 "Caveat", cursive; color: #3A0D1A; }
+.l-ink p { margin: 0 0 2cqw; }
+.l-greet { font-size: 8.4cqw; color: var(--cherry); margin-bottom: 3cqw !important; }
+.l-sign { font-size: 7.6cqw; color: var(--cherry); margin-top: 4cqw !important; }
+.l-bow { position: absolute; left: 50%; top: -7%; width: 40%; translate: -50% 0; z-index: 2; }
+.l-tape { position: absolute; right: -8%; top: 4%; width: 36%; rotate: 32deg; z-index: 2; }
+.l-heart { position: absolute; right: 4%; bottom: 3%; width: 16%; rotate: 10deg; z-index: 2; }
+.l-cherry { right: 3%; top: 4%; width: 24vw; rotate: 14deg; }
+
+/* ================================================================== 11. THE FINALE */
+.s-finale { background: radial-gradient(120% 70% at 50% 100%, #4A0721 0%, #1A0310 55%, #0C0208 100%); }
+.beams { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.f-bunt { top: -1%; }
+.fin-words { position: absolute; top: 7.5%; left: 0; right: 0; z-index: 3; display: grid; justify-items: center; gap: 0; }
+.w-happy { width: 70vw; position: relative; }
+.w-bday { width: 96vw; margin-top: -2vw; position: relative; }
+.fin-words img { filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .45)); }
+.w-bday { }
+.fin-balloons { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.fb { position: absolute; }
+.fb0 { left: -10%; top: 40%; width: 28vw; --delay: -1s; }
+.fb1 { right: -10%; top: 38%; width: 28vw; --delay: -3s; }
+.fb2 { left: -6%; top: 62%; width: 26vw; --delay: -2s; }
+.fb3 { right: -6%; top: 60%; width: 26vw; --delay: -4s; }
+.fb4 { left: 2%; top: 30%; width: 20vw; --delay: -.5s; }
+.fb5 { right: 0; top: 27%; width: 20vw; --delay: -2.5s; }
+.fb6 { left: 14%; top: 50%; width: 15vw; --delay: -3.5s; }
+.fb7 { right: 12%; top: 49%; width: 15vw; --delay: -1.5s; }
+.cake { position: absolute; left: 0; right: 0; margin: 0 auto; bottom: 12.5%; width: 66vw; z-index: 4; }
+.cake-img { width: 100%; filter: drop-shadow(0 20px 30px rgba(0, 0, 0, .5)); }
+.flames { position: absolute; inset: 0; pointer-events: none; }
+.flame { position: absolute; width: 5.6%; transform-origin: 50% 90%; will-change: transform, opacity; }
+.flame img { width: 100%; }
+.flame::after { content: ""; position: absolute; left: 50%; top: 45%; width: 340%; aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(circle, rgba(255, 190, 110, .45) 0, rgba(255, 120, 80, .14) 35%, transparent 70%); pointer-events: none; mix-blend-mode: screen; }
+.smoke { position: absolute; width: 7%; aspect-ratio: 1 / 3; translate: -50% -100%; background: radial-gradient(50% 40% at 50% 70%, rgba(230, 220, 230, .55), transparent 70%); pointer-events: none; }
+.f-wish { left: 0; right: 0; margin: 0 auto; top: 36%; width: 60vw; rotate: -4deg; z-index: 5; }
+.f-hint { position: absolute; left: 0; right: 0; top: calc(36% + 24vw); text-align: center; z-index: 5; font-size: 24px; }
+.fin-name { position: absolute; top: 31%; left: 3%; right: 3%; display: flex; justify-content: center; align-items: flex-end; z-index: 5; pointer-events: none; }
+.fin-name img { width: 12.6vw; opacity: 0; }
+.fin-name img:nth-child(3), .fin-name img:nth-child(7) { width: 8.3vw; }
+.fin-end { position: absolute; left: 0; right: 0; bottom: max(12px, env(safe-area-inset-bottom)); text-align: center; z-index: 6; opacity: 0; pointer-events: none; }
+.is-blown .fin-end { pointer-events: auto; }
+.fin-line { margin: 0; font: 400 10.5vw/1 "Ballet", cursive; color: #FFD9E6; text-shadow: 0 0 20px rgba(255, 60, 140, .6); }
+.relight { margin-top: 8px; font: 400 22px/1 "Pen", cursive; color: #fff; padding: 8px 16px; border-radius: 99px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); }
+
+
+/* ================================================================== polish-pass pieces */
+.atmos { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.scene .bg { will-change: transform; transform-origin: 50% 50%; background: #3A0716; }
+.s-invite .bg { opacity: 0; transition: opacity .9s ease; }
+.s-invite .bg.is-ready { opacity: 1; }
+.p-disco img { transform-origin: 50% 0; }
+.fb-img { display: block; width: 100%; will-change: transform; filter: brightness(.92); }
+.fb { will-change: transform; }
+.nb img, .pop-b img, .fin-words img, .prop > img, .o-stick img { will-change: transform; }
+.cake-glow { position: absolute; left: 50%; top: 3%; width: 78%; aspect-ratio: 1.5; translate: -50% -42%; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 196, 130, .42) 0, rgba(255, 140, 90, .16) 45%, transparent 72%); }
+.smoke { will-change: transform, opacity; }
+.wish-tag { translate: none; }
+
+/* ================================================================== DESKTOP: the same scenes, opened out */
+@media (min-width: 900px) {
+  .hand { font-size: 30px; }
+  .kicker { font-size: 19px; }
+
+  .env { --W: min(46vw, 640px); }
+  .inv-to { top: 8%; font-size: 40px; }
+
+  .mag-title { font-size: min(9.6vw, 150px); }
+  .mag-kicker { font-size: 18px; }
+  .nb0 { left: 15.5%; top: 29%; width: 13.5vw; } .nb1 { left: 26.8%; top: 26.5%; width: 13.5vw; } .nb2 { left: 37.25%; top: 30%; width: 8.9vw; }
+  .nb3 { left: 43.1%; top: 28%; width: 13.5vw; } .nb4 { left: 54.4%; top: 26.5%; width: 13.5vw; } .nb5 { left: 65.7%; top: 29.5%; width: 13.5vw; } .nb6 { left: 76.15%; top: 27%; width: 8.9vw; }
+  .c-hat { left: 30%; top: 18%; width: 7vw; }
+  .c-heart { left: 1%; top: 12%; width: 15vw; } .c-star { right: 0; top: 8%; width: 15vw; } .c-gold { right: 8%; top: 64%; width: 11vw; } .c-pinkheart { left: 9%; top: 63%; width: 11vw; }
+  .c-latex1 { right: -3%; top: -12%; width: 13vw; } .c-latex2 { left: -4%; top: 36%; width: 12vw; }
+  .coverlines { left: 4%; top: auto; bottom: 8%; width: 24vw; gap: 14px; }
+  .coverlines li { font-size: 19px; } .coverlines b { font-size: 14px; } .coverlines li:nth-child(3) { display: block; }
+  .c-gifts { left: 0; right: 0; margin: 0 auto; bottom: -6%; width: 40vw; }
+  .c-barcode { left: auto; right: 4%; bottom: 5%; width: 11vw; }
+  .c-limited { right: auto; left: 21%; top: 66%; width: 8vw; }
+  .c-korean { right: 18%; top: auto; bottom: 22%; width: 16vw; }
+
+  .s-ocean .bg-top { height: 70%; }
+  .big-hangul { font-size: min(13vw, 210px); }
+  .script { font-size: min(5vw, 80px); margin-top: -1vw; }
+  .o-stick { right: 13%; top: 18%; width: 15vw; }
+  .o-hint { right: 11%; top: 74%; }
+  .o-balloon { left: 6%; top: 12%; width: 14vw; } .o-star { left: 20%; top: 30%; width: 10vw; }
+  .o-ticket { left: 0; right: 0; margin: 0 auto; bottom: 6%; width: min(46vw, 640px); }
+  .o-army { left: 12%; bottom: 14%; width: 15vw; } .o-heart { right: 18%; bottom: 10%; width: 7vw; }
+
+  .cafe-poster { top: 12%; left: 6%; right: auto; width: 44vw; }
+  .cafe-title { font-size: min(7.6vw, 120px); }
+  .cafe-sub { font-size: 22px; }
+  .benefits { width: 34vw; gap: 10px 20px; } .benefits li { font-size: 28px; }
+  .f-cup { left: 46%; bottom: 0; width: 21vw; }
+  .f-gold { right: 37%; top: 5%; width: 10vw; }
+  .f-golden { left: 47%; bottom: 50%; width: 15vw; } .f-jk { left: 59%; bottom: 44%; width: 9vw; } .f-borahae { left: 6%; bottom: 8%; width: 13vw; }
+  .pcs { right: 4%; bottom: 10%; width: 26vw; height: 24vw; }
+  .pc { width: 13vw; } .pc1 { left: 6.5vw; bottom: 1.5vw; } .pc2 { left: 13vw; }
+  .pc-hint { right: 6%; bottom: calc(10% + 25vw); }
+
+  .dream-copy { top: 18%; left: 8%; right: auto; width: 46vw; text-align: left; }
+  .d-chapter { width: 25vw; margin: 10px 0 0; }
+  .d-story { margin: 18px 0 0; font-size: 30px; }
+  .fl1 { left: 54%; width: 11vw; } .fl2 { left: 84%; width: 9vw; } .fl3 { left: 66%; width: 8vw; } .fl4 { left: 40%; width: 8vw; }
+  .d-pc { right: 12%; bottom: 14%; width: 15vw; } .d-moa { left: auto; right: 30%; bottom: 12%; width: 11vw; }
+
+  .p-disco { right: 8%; top: -9%; width: 22vw; }
+  .pop-type { font-size: min(15vw, 230px); top: 16%; left: 5%; }
+  .pop-type span:nth-child(2) { padding-left: 5vw; }
+  .pop-meta { top: auto; bottom: 9%; left: 6%; font-size: 21px; }
+  .p-eyekon { left: auto; right: 30%; bottom: 10%; width: 17vw; } .p-iconic { right: 6%; top: 46%; width: 15vw; }
+  .p-heart { right: 30%; top: 30%; width: 12vw; } .p-pc { right: 10%; bottom: 8%; width: 12vw; }
+
+  .bunting { left: 0; width: 100vw; }
+  .pink-title { font-size: min(8.6vw, 140px); }
+  .pink-copy { top: 19%; }
+  .pink-sub { font-size: 20px; }
+  .pb0 { left: 6%; top: 34%; width: 12vw; } .pb1 { left: 24%; top: 52%; width: 11vw; } .pb2 { left: 66%; top: 50%; width: 12vw; } .pb3 { left: 42%; top: 58%; width: 10vw; } .pb4 { left: 82%; top: 32%; width: 11vw; }
+  .k-bow { left: 2%; top: 70%; width: 13vw; } .k-cherry { right: 4%; bottom: 4%; width: 11vw; } .k-herday { left: 28%; bottom: 5%; width: 15vw; } .k-main { right: 20%; top: 40%; bottom: auto; width: 18vw; }
+  .k-hint { bottom: 6%; }
+
+  .lace { height: 90px; }
+  .dk-heart { right: 6%; top: 16%; width: 24vw; } .dk-bow { left: 50%; bottom: 8%; width: 13vw; }
+  .dark-copy { left: 8%; top: 28%; width: 56vw; }
+  .dk-kicker { font-size: 52px; }
+  .dk-title { font-size: min(7.4vw, 120px); }
+  .dk-sub { font-size: 22px; }
+
+  .wall-script { font-size: min(6vw, 96px); }
+  .pol { width: 15vw; }
+  .pl0 { left: 8%; top: 26%; } .pl1 { left: 23%; top: 30%; } .pl2 { left: 38%; top: 25%; } .pl3 { left: 53%; top: 29%; } .pl4 { left: 68%; top: 25%; } .pl5 { left: 82%; top: 30%; }
+  .w-tape { left: 6%; bottom: 8%; width: 22vw; } .w-ticket { right: 8%; bottom: 8%; width: 11vw; }
+
+  .letter-wrap { width: min(40vw, 560px); height: calc(min(40vw, 560px) * 1.44); max-height: 92vh; }
+  .l-cherry { right: 18%; top: 14%; width: 10vw; }
+
+  .f-bunt { top: -8%; }
+  .fin-words { top: 15%; grid-auto-flow: column; justify-content: center; align-items: center; gap: 1.5vw; }
+  .w-happy { width: 30vw; } .w-bday { width: 42vw; margin-top: 0; }
+  .cake { width: min(23vw, 38vh); bottom: 14%; }
+  .mt-girl { bottom: -48%; }
+  .fb0 { left: 6%; top: 34%; width: 11vw; } .fb1 { right: 6%; top: 32%; width: 11vw; } .fb2 { left: 16%; top: 56%; width: 10vw; } .fb3 { right: 16%; top: 55%; width: 10vw; }
+  .fb4 { left: 24%; top: 26%; width: 8vw; } .fb5 { right: 24%; top: 24%; width: 8vw; } .fb6 { left: 30%; top: 48%; width: 6vw; } .fb7 { right: 30%; top: 47%; width: 6vw; }
+  .f-wish { top: 28.5%; width: 18vw; } .f-hint { top: auto; bottom: 6%; }
+  .fin-name { top: 29%; } .fin-name img { width: 6.2vw; } .fin-name img:nth-child(3), .fin-name img:nth-child(7) { width: 4.1vw; }
+  .fin-line { font-size: min(5vw, 72px); }
+}
+
+
+/* short phones (SE-class): keep stickers off the copy and the hint off the candles */
+@media (max-width: 899px) and (min-aspect-ratio: 9/17) {
+  .mag-title { font-size: 14.6vw; }
+  .c-star { top: 15%; width: 28vw; right: -12%; }
+  .coverlines { top: 64%; }
+  .f-golden { bottom: 39%; left: 34%; width: 34vw; }
+  .f-jk { bottom: 33%; left: 62%; width: 22vw; }
+  .pcs { bottom: 5%; }
+  .f-wish { top: 30%; width: 52vw; }
+  .f-hint { top: auto; bottom: 3%; }
+  .cake { bottom: 13%; width: 60vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl { display: none; }
+  .atmos { display: none; }
+}
